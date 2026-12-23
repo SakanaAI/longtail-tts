@@ -1,0 +1,39 @@
+[project]
+name = "longtail-tts"
+version = "0.1.0"
+description = "Japanese speech synthesis and frequency-stratified pronunciation evaluation"
+requires-python = "==3.12.*"
+dependencies = [
+    "huggingface-hub==0.36.2",
+    "requests>=2.32,<3",
+    "torch==2.10.0",
+    "safetensors==0.7.0",
+    "transformers==4.57.3",
+    "numpy==2.2.6",
+    "librosa==0.11.0",
+    "soundfile==0.13.1",
+    "diff-match-patch==20241021",
+    "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+local = [
+    "vllm==0.18.0",
+    "vllm-omni==0.18.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
